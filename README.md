@@ -6,8 +6,8 @@
 
 | スキル | 役割 |
 | --- | --- |
-| [`trap-member-search`](skills/trap-member-search/SKILL.md) | 検索 MCP の初期接続確認、貼られた URL の読解、前後文脈・引用の追跡、横断検索の手順を扱う。 |
-| [`trap-member-guide`](skills/trap-member-guide/SKILL.md) | 班・プロジェクト・役員・集会や部内サービスの構造から、記録の置き場所・検索語・鮮度の解釈を判断する（詳細は `references/services.md` を参照）。 |
+| [`trap-search`](skills/trap-search/SKILL.md) | 検索 MCP の初期接続確認、貼られた URL の読解、前後文脈・引用の追跡、横断検索の手順を扱う。 |
+| [`trap-guide`](skills/trap-guide/SKILL.md) | 班・プロジェクト・役員・集会や部内サービスの構造から、記録の置き場所・検索語・鮮度の解釈を判断する（詳細は `references/services.md` を参照）。 |
 
 ## AI に導入を頼む指示例
 
@@ -28,8 +28,8 @@ https://github.com/howard12721/trap-search-skills をこのプロジェクトに
 標準 CLI による MCP 登録はユーザー設定に保存されます（[Codex MCP ドキュメント](https://developers.openai.com/codex/mcp/)）。
 
 ```sh
-npx --yes skills add https://github.com/howard12721/trap-search-skills --skill trap-member-guide trap-member-search --agent codex -y
-node .agents/skills/trap-member-search/scripts/connect.mjs codex
+npx --yes skills add https://github.com/howard12721/trap-search-skills --skill trap-guide trap-search --agent codex -y
+node .agents/skills/trap-search/scripts/connect.mjs codex
 ```
 
 ### Claude Code
@@ -37,8 +37,8 @@ node .agents/skills/trap-member-search/scripts/connect.mjs codex
 標準 CLI による MCP 登録は `local` scope として、このプロジェクトの本人用設定に保存されます（[Claude Code MCP ドキュメント](https://code.claude.com/docs/en/mcp)）。
 
 ```sh
-npx --yes skills add https://github.com/howard12721/trap-search-skills --skill trap-member-guide trap-member-search --agent claude-code -y
-node .claude/skills/trap-member-search/scripts/connect.mjs claude-code
+npx --yes skills add https://github.com/howard12721/trap-search-skills --skill trap-guide trap-search --agent claude-code -y
+node .claude/skills/trap-search/scripts/connect.mjs claude-code
 ```
 
 ### その他のクライアント

@@ -1,5 +1,5 @@
 ---
-name: trap-member-search
+name: trap-search
 description: "traP 検索 MCP（https://search.trap.show/mcp）の初期接続確認、q.trap.jp・wiki.trap.jp・md.trap.jp のURL（リンクのみの貼り付けを含む）の読解、前後文脈・引用の追跡、traQ・Wiki・CodiMD の横断検索を行うときに使う。"
 ---
 

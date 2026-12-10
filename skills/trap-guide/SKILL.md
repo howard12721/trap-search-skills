@@ -1,5 +1,5 @@
 ---
-name: trap-member-guide
+name: trap-guide
 description: "traP 検索 MCP（https://search.trap.show/mcp）を使う際に、班・プロジェクト・役員・集会や部内サービスの運用知識から、検索対象ソース・検索語・記録の鮮度と確定度を判断するときに使う。"
 ---
 

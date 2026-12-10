@@ -9,7 +9,12 @@ description: "traP 検索 MCP（https://search.trap.show/mcp）の初期接続�
 
 ## 初期接続と認証
 
-インストールや初期接続を依頼された場合は、クライアント（`codex` または `claude-code`）を選んで [scripts/connect.mjs](scripts/connect.mjs) を実行し、ブラウザでの traQ 認可後に接続確認まで進める。完了条件は、このサーバーの `tools/list` で `search`・`read_entry`・`list_channels` が取得でき、`list_channels({"limit":1})` が正常応答すること。既に同名の `trap-search` が別の URL で登録されている場合は上書きせず利用者に報告する。
+インストールを依頼された場合は、[導入手順](references/install.md)に沿って両方のスキルを導入する。初期接続ではクライアント（`codex` または `claude-code`）に応じて [scripts/connect.mjs](scripts/connect.mjs) を実行し、ブラウザでの traQ 認可後に接続確認まで進める。
+
+- ユーザー単位（指定がない場合のデフォルト）は `codex --global` または `claude-code --global` を渡して実行する（MCP 登録先は Codex がユーザー設定、Claude Code が `user` scope）。
+- プロジェクト単位（明示された場合）はプロジェクトルートで `codex` または `claude-code` のみを渡して実行する（MCP 登録先は Codex がユーザー設定、Claude Code が `local` scope の本人用設定）。
+
+完了条件は、このサーバーの `tools/list` で `search`・`read_entry`・`list_channels` が取得でき、`list_channels({"limit":1})` が正常応答すること。既に同名の `trap-search` が別の URL で登録されている場合は上書きせず利用者に報告する。
 
 通常の検索依頼で `trap-search` が既に使える状態なら、接続スクリプトや再認可を行わず直接ツールを呼ぶ。新規登録直後にこのセッションでツールを列挙できない場合は、クライアントの再接続・再読み込み後に確認する。`401` やトークン期限切れが返ったら、Codex は `codex mcp login trap-search --scopes openid`、Claude Code は `claude mcp login trap-search`（非対応版は `/mcp` で認証）を実行してから再試行する。
 

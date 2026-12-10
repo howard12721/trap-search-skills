@@ -9,3 +9,5 @@
 ```text
 https://github.com/howard12721/trap-search-skills を導入して、traP 検索 MCP でチャンネルを1件取得できるところまで確認して
 ```
+
+(途中で traQ の認証が求められます)
